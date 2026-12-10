@@ -13,3 +13,6 @@
   pushed, identify and validate that change before classifying it as unrelated.
   Preserve user ownership, but explicitly surface the overlap and ask whether
   the fix should be included so a known production error is not left behind.
+- After CI auto-commits to `main` (e.g. regenerated citations), fast-forward
+  local `main` myself (`git pull --ff-only`) as part of the push flow instead of
+  telling the user to pull. Pushing needs confirmation; an ff-only pull does not.
