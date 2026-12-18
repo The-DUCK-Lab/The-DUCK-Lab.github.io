@@ -1,4 +1,9 @@
 - date: 12-2026
+  title: OxiGen accepted at ICLR 2027!
+  members: [Dylan, Eleonora]
+  description: "🎉 Huge congratulations to Dylan — his paper [OxiGen: Oxidation-State-Aware Crystal Generation](https://arxiv.org/abs/2610.08296) has been accepted at ICLR 2027! OxiGen is a diffusion model for inorganic crystals that explicitly models oxidation states and guarantees charge neutrality by design, and it achieves the highest rate of stable, unique, and novel crystals among the methods evaluated. The work was done together with Dylan's co-supervisors [Kim Jelfs](https://profiles.imperial.ac.uk/k.jelfs), [Alex Ganose](https://profiles.imperial.ac.uk/a.ganose), and Eleonora — a wonderful milestone in the first year of his PhD! 🥳✨"
+
+- date: 12-2026
   title: Invited talk at the University of Calabria
   members: [Eleonora]
   description: "Eleonora is visiting the [University of Calabria](https://www.unical.it/) to give an invited talk. Looking forward to great discussions with the community there! 🇮🇹"
