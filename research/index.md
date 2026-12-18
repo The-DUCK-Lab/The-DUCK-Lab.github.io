@@ -15,7 +15,7 @@ nav:
     </div>
 
     {% assign citations = site.data.citations | where_exp: "item", "item.hide_from_research != true" %}
-    {% assign years_to_display = "2026,2025,2024,2023,2022" | split: "," %}
+    {% assign years_to_display = "2030,2029,2028,2027,2026,2025,2024,2023,2022" | split: "," %}
 
     {% for year in years_to_display %}
       {% assign current_year_papers = citations | where_exp: "item", "item.date contains year" %}
