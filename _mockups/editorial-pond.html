@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUCK Lab · Editorial Pond</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbf8f3;
+  --bg-alt: #f3ede0;
+  --surface: #ffffff;
+  --ink: #0c1b26;
+  --ink-soft: #3d4f5c;
+  --ink-mute: #6b7c89;
+  --primary: #0b4f6c;
+  --primary-dark: #073040;
+  --accent: #f5b700;
+  --accent-soft: #fde68a;
+  --border: #e8dfc9;
+  --serif: 'Fraunces', 'Times New Roman', serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--primary); text-decoration: none; transition: color 0.2s ease; }
+a:hover { color: var(--accent); }
+img { max-width: 100%; display: block; }
+.container { max-width: 1240px; margin: 0 auto; padding: 0 48px; }
+
+/* ---------- Header ---------- */
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(251, 248, 243, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner {
+  max-width: 1240px; margin: 0 auto;
+  padding: 22px 48px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.brand { display: flex; align-items: center; gap: 14px; color: var(--ink); }
+.brand .mark { width: 44px; height: 36px; color: var(--primary); }
+.brand-text {
+  font-family: var(--serif);
+  font-weight: 500; font-size: 1.35rem;
+  font-variation-settings: "opsz" 144;
+  letter-spacing: 0.01em;
+  font-style: italic;
+}
+.brand-text strong { font-weight: 700; font-style: normal; }
+nav { display: flex; gap: 36px; }
+nav a {
+  font-size: 0.88rem; font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  position: relative; padding: 4px 0;
+}
+nav a::after {
+  content: ''; position: absolute;
+  left: 0; right: 100%; bottom: -4px;
+  height: 2px; background: var(--accent);
+  transition: right 0.3s ease;
+}
+nav a:hover::after { right: 0; }
+nav a:hover { color: var(--ink); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 90px 0 50px; position: relative; overflow: hidden; }
+.hero-duck {
+  position: absolute; right: -80px; top: 30px;
+  width: 480px; opacity: 0.07;
+  color: var(--primary); pointer-events: none;
+  transform: rotate(-6deg);
+}
+.eyebrow {
+  display: flex; align-items: center; gap: 18px;
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 36px;
+}
+.eyebrow::before {
+  content: ''; width: 48px; height: 2px; background: var(--accent);
+}
+.acronym {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0 48px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 8px 0 4px;
+}
+.letter {
+  text-align: center; padding: 0 12px;
+  border-right: 1px solid var(--border);
+  cursor: default; transition: background 0.3s ease;
+}
+.letter:last-child { border-right: none; }
+.letter:hover { background: var(--accent-soft); }
+.letter .big {
+  display: block;
+  font-family: var(--serif);
+  font-size: clamp(6rem, 13vw, 11rem);
+  font-weight: 400;
+  font-variation-settings: "opsz" 144;
+  line-height: 0.95;
+  color: var(--ink);
+  font-style: italic;
+  transition: color 0.3s ease;
+}
+.letter:hover .big { color: var(--primary); }
+.letter .label {
+  display: block; margin: 10px 0 18px;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--primary);
+}
+.lede {
+  max-width: 780px;
+  font-family: var(--serif);
+  font-size: 1.45rem;
+  font-weight: 300;
+  font-variation-settings: "opsz" 144;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-top: 44px;
+}
+.lede .mark {
+  background: linear-gradient(to bottom, transparent 62%, var(--accent-soft) 62%);
+  padding: 0 3px;
+  color: var(--ink);
+}
+.cta-row { display: flex; gap: 16px; margin-top: 44px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 15px 30px;
+  font-family: var(--sans);
+  font-size: 0.88rem; font-weight: 600;
+  letter-spacing: 0.03em;
+  border-radius: 2px;
+  transition: all 0.25s ease;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+}
+.btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn-primary:hover { background: var(--primary-dark); border-color: var(--primary-dark); color: var(--accent); }
+.btn-ghost { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn-ghost:hover { background: var(--primary); color: #fff; }
+
+.photo-band { margin: 70px 0 0; }
+.photo-band img {
+  width: 100%; aspect-ratio: 24/9;
+  object-fit: cover;
+}
+
+/* ---------- Sections ---------- */
+section { padding: 100px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 56px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--ink);
+}
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 400; font-style: italic;
+  font-variation-settings: "opsz" 144;
+  color: var(--ink); line-height: 1;
+}
+.section-meta {
+  font-family: var(--sans);
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--ink-mute);
+}
+
+/* ---------- Projects ---------- */
+.projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  transition: all 0.35s ease;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 28px 56px -16px rgba(11, 79, 108, 0.18);
+}
+.project-img {
+  aspect-ratio: 16/9;
+  background: var(--bg-alt);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+.project-img img {
+  width: 100%; height: 100%;
+  object-fit: contain;
+  padding: 24px;
+  transition: transform 0.5s ease;
+}
+.project-card:hover .project-img img { transform: scale(1.04); }
+.project-body { padding: 32px; }
+.project-tags { display: flex; gap: 8px; margin-bottom: 16px; }
+.tag {
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 11px;
+  background: var(--accent-soft);
+  color: var(--primary-dark);
+}
+.project-title {
+  font-family: var(--serif);
+  font-size: 1.8rem; font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 14px;
+  line-height: 1.1;
+}
+.project-desc { color: var(--ink-soft); font-size: 0.96rem; }
+
+/* ---------- News ---------- */
+.news-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.news-item { padding-top: 24px; border-top: 2px solid var(--ink); }
+.news-date {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+.news-title {
+  font-family: var(--serif);
+  font-size: 1.5rem; font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.news-desc { font-size: 0.93rem; color: var(--ink-soft); }
+.news-desc a { border-bottom: 1px dotted var(--primary); }
+
+/* ---------- People ---------- */
+.pi-feature {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 56px;
+  align-items: start;
+  background: var(--surface);
+  padding: 56px;
+  border: 1px solid var(--border);
+  margin-bottom: 56px;
+  position: relative;
+}
+.pi-feature::before {
+  content: 'Principal Investigator';
+  position: absolute; top: 24px; right: 32px;
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--accent);
+}
+.pi-photo {
+  aspect-ratio: 1; overflow: hidden;
+  border: 3px solid var(--accent);
+}
+.pi-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pi-role {
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--primary);
+  margin: 24px 0 16px;
+}
+.pi-name {
+  font-family: var(--serif);
+  font-size: 3.2rem; font-weight: 400;
+  font-variation-settings: "opsz" 144;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 24px;
+  line-height: 0.95;
+}
+.pi-bio { color: var(--ink-soft); margin-bottom: 24px; max-width: 580px; font-size: 1rem; }
+.team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.person {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.person:hover { border-color: var(--accent); transform: translateY(-4px); }
+.person-photo { aspect-ratio: 4/5; overflow: hidden; background: var(--bg-alt); }
+.person-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.3) contrast(1.05);
+  transition: filter 0.5s ease;
+}
+.person:hover .person-photo img { filter: grayscale(0) contrast(1); }
+.person-info { padding: 22px 26px 26px; border-top: 1px solid var(--border); }
+.person-name {
+  font-family: var(--serif);
+  font-size: 1.35rem; font-weight: 500;
+  font-variation-settings: "opsz" 144;
+  font-style: italic;
+  color: var(--ink);
+}
+.person-role {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--primary);
+  margin-top: 8px;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  background: var(--primary-dark);
+  color: #d9e4ec;
+  padding: 72px 0 48px;
+  margin-top: 0;
+}
+.footer-inner {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 24px;
+}
+.footer-brand { display: flex; align-items: center; gap: 14px; color: #fff; }
+.footer-brand .mark { width: 38px; height: 30px; color: var(--accent); }
+.footer-brand span {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  font-variation-settings: "opsz" 144;
+}
+.footer-note { font-size: 0.82rem; opacity: 0.6; letter-spacing: 0.02em; }
+
+@media (max-width: 900px) {
+  nav { display: none; }
+  .container { padding: 0 24px; }
+  .header-inner { padding: 18px 24px; }
+  .projects, .news-list, .team-grid { grid-template-columns: 1fr; }
+  .pi-feature { grid-template-columns: 1fr; padding: 32px; gap: 32px; }
+  .letter .big { font-size: 5rem; }
+  .section-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="brand">
+      <svg class="mark" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" d="M40 110 Q28 78 58 63 Q95 52 130 72 Q142 32 176 44 Q202 55 196 80 Q216 88 210 108 Q196 136 140 136 Q78 142 48 130 Q38 125 40 110 Z"/>
+        <path fill="#f5b700" d="M188 62 Q220 58 222 76 Q216 90 184 84 Z"/>
+        <circle cx="170" cy="66" r="3.5" fill="#fff"/>
+        <circle cx="171" cy="67" r="1.8" fill="currentColor"/>
+      </svg>
+      <span class="brand-text"><strong>DUCK</strong> Lab</span>
+    </a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Research</a>
+      <a href="#">Projects</a>
+      <a href="#">People</a>
+      <a href="#">News</a>
+      <a href="#">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <svg class="hero-duck" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path fill="currentColor" d="M40 110 Q28 78 58 63 Q95 52 130 72 Q142 32 176 44 Q202 55 196 80 Q216 88 210 108 Q196 136 140 136 Q78 142 48 130 Q38 125 40 110 Z"/>
+      <path fill="currentColor" d="M188 62 Q220 58 222 76 Q216 90 184 84 Z"/>
+    </svg>
+    <div class="container">
+      <div class="eyebrow">Neuro-symbolic AI · Imperial College London</div>
+      <div class="acronym">
+        <div class="letter"><span class="big">D</span><span class="label">Data</span></div>
+        <div class="letter"><span class="big">U</span><span class="label">Uncertainty</span></div>
+        <div class="letter"><span class="big">C</span><span class="label">Constraints</span></div>
+        <div class="letter"><span class="big">K</span><span class="label">Knowledge</span></div>
+      </div>
+      <p class="lede">Four words at the heart of everything we do. We build AI systems that don't just learn from data, but <span class="mark">reason over it</span> — systems that acknowledge what they don't know, respect the rules of the world, and draw on structured knowledge to make better decisions.</p>
+      <div class="cta-row">
+        <a href="#" class="btn btn-primary">Meet the team →</a>
+        <a href="#" class="btn btn-ghost">Read our research</a>
+      </div>
+      <div class="photo-band">
+        <img src="../images/group_photo.jpeg" alt="DUCK Lab group photo">
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Projects</h2>
+        <span class="section-meta">02 · Current focus</span>
+      </div>
+      <div class="projects">
+        <article class="project-card">
+          <div class="project-img"><img src="../images/projects/pishield_logo.png" alt=""></div>
+          <div class="project-body">
+            <div class="project-tags"><span class="tag">Constraints</span><span class="tag">Safety</span></div>
+            <h3 class="project-title">PiShield</h3>
+            <p class="project-desc">A framework for constraining neural networks with logical rules at inference time. Safety guarantees become integral to the model's output rather than an afterthought.</p>
+          </div>
+        </article>
+        <article class="project-card">
+          <div class="project-img"><img src="../images/projects/road_demo.gif" alt=""></div>
+          <div class="project-body">
+            <div class="project-tags"><span class="tag">Reasoning</span><span class="tag">Autonomous</span></div>
+            <h3 class="project-title">ROAD-R</h3>
+            <p class="project-desc">The ROAD-R dataset and challenge: advancing reasoning in autonomous driving through neuro-symbolic techniques that combine perception with structured knowledge.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">Recent news</h2>
+        <span class="section-meta">From the lab</span>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date">Aug 2025</div>
+          <h3 class="news-title">AI for Math Fund</h3>
+          <p class="news-desc">Dr. Giunchiglia has been awarded an AI for Math grant for "Constraining LLMs for Theorem Proving: A Neurosymbolic Approach to Guaranteed Autoformalization".</p>
+        </article>
+        <article class="news-item">
+          <div class="news-date">May 2025</div>
+          <h3 class="news-title">PiShield accepted at NeurIPS</h3>
+          <p class="news-desc">Our work on constraint-aware neural inference has been accepted at NeurIPS 2025. Camera-ready coming soon.</p>
+        </article>
+        <article class="news-item">
+          <div class="news-date">Feb 2025</div>
+          <h3 class="news-title">New members</h3>
+          <p class="news-desc">A warm welcome to the new PhD students joining the DUCK Lab this year — we're delighted to have you.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-alt">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title">The team</h2>
+        <span class="section-meta">Imperial College London</span>
+      </div>
+      <div class="pi-feature">
+        <div class="pi-photo"><img src="../images/eleonora.jpg" alt=""></div>
+        <div>
+          <div class="pi-role">Lecturer · Department of Computing</div>
+          <h3 class="pi-name">Eleonora<br>Giunchiglia</h3>
+          <p class="pi-bio">Eleonora leads the DUCK Lab at Imperial College London. Her research focuses on neuro-symbolic AI — building machine learning systems that incorporate knowledge expressed as logical rules, with provable guarantees on their outputs.</p>
+          <div class="cta-row" style="margin-top: 0;">
+            <a href="#" class="btn btn-primary">View profile →</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-grid">
+        <div class="person">
+          <div class="person-photo"><img src="../images/dylan.png" alt=""></div>
+          <div class="person-info">
+            <div class="person-name">Dylan</div>
+            <div class="person-role">PhD Student</div>
+          </div>
+        </div>
+        <div class="person">
+          <div class="person-photo"><img src="../images/lohith.jpeg" alt=""></div>
+          <div class="person-info">
+            <div class="person-name">Lohith</div>
+            <div class="person-role">Postdoctoral Fellow</div>
+          </div>
+        </div>
+        <div class="person">
+          <div class="person-photo"><img src="../images/luca.jpeg" alt=""></div>
+          <div class="person-info">
+            <div class="person-name">Luca</div>
+            <div class="person-role">PhD Student</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <svg class="mark" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="currentColor" d="M40 110 Q28 78 58 63 Q95 52 130 72 Q142 32 176 44 Q202 55 196 80 Q216 88 210 108 Q196 136 140 136 Q78 142 48 130 Q38 125 40 110 Z"/>
+        <path fill="#f5b700" d="M188 62 Q220 58 222 76 Q216 90 184 84 Z"/>
+      </svg>
+      <span>DUCK Lab</span>
+    </div>
+    <div class="footer-note">Mockup 1 · Editorial Pond · Fraunces + Inter · Teal + Duck-yellow</div>
+  </div>
+</footer>
+
+</body>
+</html>

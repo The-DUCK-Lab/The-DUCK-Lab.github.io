@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DUCK Lab · Design Mockups</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  background: #fbf6ed;
+  color: #1a1d3a;
+  line-height: 1.6;
+  padding: 60px 32px;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1180px; margin: 0 auto; }
+
+header { margin-bottom: 56px; }
+.eyebrow {
+  font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: #7a7f9e;
+  margin-bottom: 16px;
+}
+h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 3.6rem;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 20px;
+  color: #1a1d3a;
+}
+h1 em { font-style: italic; color: #e85d3e; }
+.intro {
+  max-width: 720px;
+  font-size: 1.05rem;
+  color: #4c5175;
+}
+.intro b { color: #1a1d3a; }
+
+.section-label {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  font-style: italic;
+  color: #7a7f9e;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #ebe0c3;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+  gap: 24px;
+  margin-bottom: 64px;
+}
+.card {
+  background: #fff;
+  border: 1px solid #ebe0c3;
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 40px 80px -30px rgba(26, 29, 58, 0.2);
+}
+.swatch {
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.swatch svg {
+  width: 84px; height: 84px;
+  opacity: 0.92;
+}
+.swatch-chips {
+  position: absolute; bottom: 16px; left: 16px;
+  display: flex; gap: 6px;
+}
+.chip {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.55);
+}
+.swatch-label {
+  position: absolute; top: 16px; right: 20px;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Sunlit original */
+.card-sunlit .swatch { background: #1e2a5e; }
+.card-sunlit .chip:nth-child(1) { background: #fbf6ed; }
+.card-sunlit .chip:nth-child(2) { background: #1e2a5e; }
+.card-sunlit .chip:nth-child(3) { background: #e85d3e; }
+.card-sunlit .chip:nth-child(4) { background: #f5b700; }
+
+/* Imperial */
+.card-imperial .swatch { background: #003e74; }
+.card-imperial .chip:nth-child(1) { background: #fcf8ef; }
+.card-imperial .chip:nth-child(2) { background: #003e74; }
+.card-imperial .chip:nth-child(3) { background: #f5b700; }
+.card-imperial .chip:nth-child(4) { background: #0797ce; }
+
+/* Claret */
+.card-claret .swatch { background: #7a1b2e; }
+.card-claret .chip:nth-child(1) { background: #faf5ec; }
+.card-claret .chip:nth-child(2) { background: #7a1b2e; }
+.card-claret .chip:nth-child(3) { background: #d4a017; }
+.card-claret .chip:nth-child(4) { background: #b85c3a; }
+
+.card-body { padding: 30px 30px 34px; flex: 1; display: flex; flex-direction: column; }
+.card-num {
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  color: #7a7f9e;
+  margin-bottom: 12px;
+}
+.card-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: 14px;
+  color: #1a1d3a;
+}
+.card-title em { font-style: italic; color: #e85d3e; }
+.card-desc {
+  font-size: 0.94rem;
+  color: #4c5175;
+  flex: 1;
+  margin-bottom: 18px;
+}
+.card-meta {
+  font-size: 0.78rem;
+  color: #7a7f9e;
+  padding-top: 14px;
+  border-top: 1px solid #f0e5cf;
+}
+.card-meta b { color: #1a1d3a; }
+.card-cta {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #e85d3e;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.card-cta::after { content: '→'; transition: transform 0.3s ease; }
+.card:hover .card-cta::after { transform: translateX(5px); }
+
+.notes {
+  background: #fff;
+  border: 1px solid #ebe0c3;
+  border-radius: 8px;
+  padding: 36px 40px;
+  margin-bottom: 24px;
+}
+.notes h2 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.7rem;
+  margin-bottom: 18px;
+  color: #1a1d3a;
+}
+.notes h2 em { font-style: italic; color: #e85d3e; }
+.notes ul { list-style: none; margin: 0; padding: 0; }
+.notes li {
+  padding: 10px 0;
+  border-bottom: 1px solid #f4ead4;
+  font-size: 0.94rem;
+  color: #4c5175;
+}
+.notes li:last-child { border-bottom: none; }
+.notes li b { color: #1a1d3a; }
+.notes code {
+  font-family: 'Roboto Mono', ui-monospace, monospace;
+  background: #f4ead4;
+  padding: 2px 7px;
+  border-radius: 3px;
+  font-size: 0.86em;
+  color: #1a1d3a;
+}
+
+.secondary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+.secondary-card {
+  background: transparent;
+  border: 1px dashed #d5c4a0;
+  border-radius: 6px;
+  padding: 22px 24px;
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.25s ease;
+}
+.secondary-card:hover {
+  background: #fff;
+  border-style: solid;
+  border-color: #ebe0c3;
+}
+.secondary-num {
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  color: #7a7f9e;
+  margin-bottom: 8px;
+}
+.secondary-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+  color: #1a1d3a;
+}
+.secondary-desc {
+  font-size: 0.85rem;
+  color: #7a7f9e;
+}
+
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid #ebe0c3;
+  font-size: 0.82rem;
+  color: #7a7f9e;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">DUCK Lab · Visual Redesign</div>
+  <h1>Three color takes on <em>Sunlit</em>.</h1>
+  <p class="intro">You picked <b>Sunlit</b> as the preferred direction. Same structure, same typography (Instrument Serif + Inter), same asymmetric hero — but with three different palettes. All three now include the fixes from your last review: "DUCK Lab" in full, a letter legend for the acronym (D/U/C/K), the group photo without the stamped duck overlay, a new logo inspired by your existing duck + book + network mark, Recent News above Featured Projects, and corrected team roles.</p>
+</header>
+
+<div class="section-label">Color variants</div>
+
+<div class="cards">
+
+  <a href="sunlit-lab.html" class="card card-sunlit">
+    <div class="swatch">
+      <span class="swatch-label">Original</span>
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#fbf6ed" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120 22 L34 120 L120 218 L206 120 Z"/>
+          <path d="M34 120 L206 120"/>
+          <path d="M76 66 L164 174"/>
+          <path d="M164 66 L76 174"/>
+        </g>
+        <g fill="#fbf6ed">
+          <circle cx="120" cy="22" r="7"/>
+          <circle cx="34" cy="120" r="7"/>
+          <circle cx="206" cy="120" r="7"/>
+          <circle cx="120" cy="218" r="7"/>
+        </g>
+        <rect x="56" y="158" width="128" height="18" rx="1.5" fill="#fbf6ed"/>
+        <path d="M66 156 Q52 120 82 98 Q116 85 152 100 Q162 64 194 70 Q218 76 212 102 Q232 110 224 128 Q213 154 162 160 Q112 166 82 162 Q66 160 66 156 Z" fill="#f5b700"/>
+        <path d="M204 90 Q232 86 232 104 Q228 116 204 112 Z" fill="#e85d3e"/>
+      </svg>
+      <div class="swatch-chips">
+        <div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-num">Variant 01</div>
+      <div class="card-title"><em>Sunlit</em> · Original</div>
+      <p class="card-desc">Navy ink, coral accent, duck-yellow as secondary. The warmest of the three. Coral drives the CTAs and highlights; navy keeps the structure serious. Most expressive personality.</p>
+      <div class="card-meta"><b>Navy</b> + Coral + Duck-yellow</div>
+      <span class="card-cta">Open mockup</span>
+    </div>
+  </a>
+
+  <a href="sunlit-imperial.html" class="card card-imperial">
+    <div class="swatch">
+      <span class="swatch-label">Imperial</span>
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#fcf8ef" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120 22 L34 120 L120 218 L206 120 Z"/>
+          <path d="M34 120 L206 120"/>
+          <path d="M76 66 L164 174"/>
+          <path d="M164 66 L76 174"/>
+        </g>
+        <g fill="#fcf8ef">
+          <circle cx="120" cy="22" r="7"/>
+          <circle cx="34" cy="120" r="7"/>
+          <circle cx="206" cy="120" r="7"/>
+          <circle cx="120" cy="218" r="7"/>
+        </g>
+        <rect x="56" y="158" width="128" height="18" rx="1.5" fill="#fcf8ef"/>
+        <path d="M66 156 Q52 120 82 98 Q116 85 152 100 Q162 64 194 70 Q218 76 212 102 Q232 110 224 128 Q213 154 162 160 Q112 166 82 162 Q66 160 66 156 Z" fill="#f5b700"/>
+        <path d="M204 90 Q232 86 232 104 Q228 116 204 112 Z" fill="#0797ce"/>
+      </svg>
+      <div class="swatch-chips">
+        <div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-num">Variant 02</div>
+      <div class="card-title"><em>Sunlit</em> · Imperial</div>
+      <p class="card-desc">Imperial College London blue (#003E74) as the spine, duck-yellow as the main accent, bright cyan as a secondary. Classic Imperial identity, deeply institutional. Duck yellow reads very well against the blue.</p>
+      <div class="card-meta"><b>Imperial Blue</b> + Duck-yellow + Cyan</div>
+      <span class="card-cta">Open mockup</span>
+    </div>
+  </a>
+
+  <a href="sunlit-claret.html" class="card card-claret">
+    <div class="swatch">
+      <span class="swatch-label">Claret</span>
+      <svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#faf5ec" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M120 22 L34 120 L120 218 L206 120 Z"/>
+          <path d="M34 120 L206 120"/>
+          <path d="M76 66 L164 174"/>
+          <path d="M164 66 L76 174"/>
+        </g>
+        <g fill="#faf5ec">
+          <circle cx="120" cy="22" r="7"/>
+          <circle cx="34" cy="120" r="7"/>
+          <circle cx="206" cy="120" r="7"/>
+          <circle cx="120" cy="218" r="7"/>
+        </g>
+        <rect x="56" y="158" width="128" height="18" rx="1.5" fill="#faf5ec"/>
+        <path d="M66 156 Q52 120 82 98 Q116 85 152 100 Q162 64 194 70 Q218 76 212 102 Q232 110 224 128 Q213 154 162 160 Q112 166 82 162 Q66 160 66 156 Z" fill="#d4a017"/>
+        <path d="M204 90 Q232 86 232 104 Q228 116 204 112 Z" fill="#b85c3a"/>
+      </svg>
+      <div class="swatch-chips">
+        <div class="chip"></div><div class="chip"></div><div class="chip"></div><div class="chip"></div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="card-num">Variant 03</div>
+      <div class="card-title"><em>Sunlit</em> · Claret</div>
+      <p class="card-desc">Deep burgundy, aged gold, terracotta. A warmer, more literary academic feel — closer to a centuries-old university than a tech lab. The aged gold replaces duck-yellow as the principal highlight.</p>
+      <div class="card-meta"><b>Claret</b> + Aged Gold + Terracotta</div>
+      <span class="card-cta">Open mockup</span>
+    </div>
+  </a>
+
+</div>
+
+<div class="notes">
+  <h2>What changed since <em>last round</em></h2>
+  <ul>
+    <li><b>"DUCK Lab" in full.</b> The hero lockup now shows the big DUCK letters with a serif italic "Lab" sitting beside them. The header brand says "DUCK Lab" too.</li>
+    <li><b>Acronym legend added.</b> Under the mega lockup there's a 4-column row showing Data / Uncertainty / Constraints / Knowledge with one-line descriptors, inspired by Reed &amp; Water.</li>
+    <li><b>Group photo is clean.</b> The stamped duck that was overlaying the group photo in the hero is gone.</li>
+    <li><b>New logo.</b> A redrawn vector mark based on your existing one: the geometric frame (network of nodes + edges), the book base, and the duck on top. Colors adapt per variant. Works at small sizes in the header and large sizes in the footer.</li>
+    <li><b>Recent News above Featured Projects.</b> The section order is now Hero → About → News → Projects → Team.</li>
+    <li><b>Team roles corrected:</b> Dylan John — PhD Student (co-supervised), Lohith Konathala — PhD Student, Luca Andolfi — Research Fellow.</li>
+  </ul>
+</div>
+
+<div class="notes">
+  <h2>How to <em>view</em></h2>
+  <ul>
+    <li><b>Mockups:</b> open this file directly — <code>open _mockups/index.html</code>. Click any card.</li>
+    <li><b>The actual Jekyll site:</b> <code>bash .docker/run.sh</code>, then visit <code>http://localhost:4000</code>. Docker is installed and running on your machine. First build is slow, then cached.</li>
+    <li><b>Jekyll ignores <code>_mockups/</code></b> automatically (underscore-prefixed directories are skipped), so none of this leaks into your site.</li>
+  </ul>
+</div>
+
+<div class="section-label">For comparison · earlier directions</div>
+<div class="secondary-cards">
+  <a href="editorial-pond.html" class="secondary-card">
+    <div class="secondary-num">Earlier · Mockup 01</div>
+    <div class="secondary-title">Editorial Pond</div>
+    <div class="secondary-desc">Cream + teal + yellow. Fraunces display.</div>
+  </a>
+  <a href="reed-and-water.html" class="secondary-card">
+    <div class="secondary-num">Earlier · Mockup 03</div>
+    <div class="secondary-title">Reed &amp; Water</div>
+    <div class="secondary-desc">Forest + mustard. Bold Fraunces, dark hero.</div>
+  </a>
+</div>
+
+<footer>
+  DUCK Lab visual redesign · mockups non-production, for design decisions only
+</footer>
+
+</div>
+</body>
+</html>
