@@ -16,3 +16,8 @@
 - After CI auto-commits to `main` (e.g. regenerated citations), fast-forward
   local `main` myself (`git pull --ff-only`) as part of the push flow instead of
   telling the user to pull. Pushing needs confirmation; an ff-only pull does not.
+- Never use `git commit -a` / `-am` while the working tree has unrelated user
+  changes: it silently sweeps every modified tracked file into the commit (an
+  unrelated `research/index.md` edit got bundled into a pushed fix this way).
+  Always `git add <explicit paths>` and check `git diff --cached --stat` before
+  committing.
