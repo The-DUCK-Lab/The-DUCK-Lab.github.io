@@ -1,3 +1,18 @@
+- id: arxiv:2610.08296
+  type: paper
+  image: /images/research/oxigen.png
+  title: "OxiGen: Oxidation-State-Aware Crystal Generation"
+  authors:
+  - Dylan John
+  - Kim E. Jelfs
+  - Alex M. Ganose
+  - Eleonora Giunchiglia
+  publisher: ICLR
+  date: '2026-10-06'
+  link: https://arxiv.org/abs/2610.08296
+  description: "We propose OxiGen, a diffusion model for inorganic crystal generation that explicitly represents oxidation states. While existing generative models produce charge-neutral compositions, they poorly match the oxidation-state distributions of synthesised materials. OxiGen guarantees overall charge neutrality by design, through an output layer performing exact inference over a finite-state automaton. It improves oxidation-state fidelity, achieves the highest rate of stable, unique, and novel crystals among the methods evaluated, and keeps compositional validity high under property conditioning."
+
+
 - id: arxiv:2611.33527
   type: paper
   image: /images/research/casper.png
